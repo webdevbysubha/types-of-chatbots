@@ -1,0 +1,244 @@
+.demo-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-dark);
+}
+
+/* Desktop: strict height so chat growth never affects right panel */
+@media (min-width: 901px) {
+  .demo-layout {
+    height: 100vh;
+    overflow: hidden;
+  }
+}
+
+.demo-header {
+  flex-shrink: 0;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-card);
+}
+
+.demo-back {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+  transition: color var(--transition);
+}
+
+.demo-back:hover {
+  color: var(--accent-cyan);
+}
+
+.demo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+}
+
+.demo-type {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-violet);
+  background: rgba(139, 92, 246, 0.15);
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+}
+
+.demo-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Two-column split: fixed height, chat left, explanation right */
+.demo-main {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Left: fixed-height chat container; only message area scrolls */
+.demo-main-left {
+  flex: 0 0 60%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  align-self: stretch;
+}
+
+.demo-main-left .chat-window {
+  max-width: 100%;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.demo-main-left .chat-fusion-wrap {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.demo-main-left .chat-fusion-wrap .chat-window {
+  flex: 1;
+  min-height: 0;
+}
+
+/* Right: same fixed height as left; static, never affected by chat */
+.demo-main-right {
+  flex: 0 0 40%;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--border);
+  background: var(--bg-card);
+  padding: 1.5rem 1.75rem;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  align-self: stretch;
+}
+
+.how-it-works-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 1rem;
+  letter-spacing: -0.01em;
+}
+
+.how-it-works-list {
+  list-style: none;
+  margin-bottom: 1.25rem;
+}
+
+.how-it-works-list li {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  padding-left: 1.25rem;
+  position: relative;
+  margin-bottom: 0.6rem;
+  line-height: 1.5;
+}
+
+.how-it-works-list li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--accent-cyan);
+  font-weight: 700;
+}
+
+.how-it-works-steps {
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.how-it-works-steps-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.how-it-works-steps ol {
+  margin: 0;
+  padding-left: 1.25rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.how-it-works-steps ol li {
+  margin-bottom: 0.35rem;
+}
+
+/* Mobile: stack vertically, chat first; sections scroll when max height reached */
+@media (max-width: 900px) {
+  .demo-layout {
+    height: auto;
+    overflow: visible;
+  }
+
+  .demo-main {
+    flex-direction: column;
+    overflow: visible;
+    min-height: auto;
+  }
+
+  .demo-main-left {
+    flex: 0 0 auto;
+    min-height: min(60vh, 400px);
+    max-height: 75vh;
+    padding: 1rem;
+    align-items: stretch;
+    justify-content: flex-start;
+    align-self: auto;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .demo-main-left .chat-window,
+  .demo-main-left .chat-fusion-wrap {
+    flex: 1;
+    min-height: 0;
+    max-height: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .demo-main-left .chat-fusion-wrap .chat-window {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .demo-main-right {
+    flex: 0 0 auto;
+    border-left: none;
+    border-top: 1px solid var(--border);
+    padding: 1.25rem 1rem;
+    overflow: visible;
+    align-self: auto;
+  }
+
+  .how-it-works-title {
+    margin-bottom: 0.75rem;
+  }
+
+  .how-it-works-list li,
+  .how-it-works-steps ol {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .demo-main-left {
+    min-height: min(50vh, 360px);
+    max-height: 70vh;
+    padding: 0.75rem;
+  }
+}
